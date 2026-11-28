@@ -1,13 +1,6 @@
 
 class ShiftCipher:
-    """
-    ShiftCipher class (TO BE COMPLETED).
-
-    Attributes:
-        shift (int): The number or letters to shift forward or backward
-        offset (int): The ASCII value of the letter 'A'. A static utility attribute to help you calculate
-            a letter's position in the alphabet from 0 (A) to 25 (Z).
-    """
+    """Shift (Caesar) cipher: shifts each letter a fixed number of places; offset is ord('A')."""
 
     offset = ord('A')
 
@@ -15,72 +8,41 @@ class ShiftCipher:
         self.shift = shift
 
     def __shift_letter(self, letter: str, forward: bool):
-        """
-        TO BE COMPLETED
+        """TODO: Shift one uppercase letter forward or backward by self.shift, wrapping with mod 26."""
+        letter_index = ord(letter) - self.offset
+        if forward:
+            letter_index += self.shift
+        else:
+            letter_index -= self.shift
 
-        Private method to shift a letter a number of positions forward or backward in the alphabet.
-
-        Parameters
-        ----------
-        letter : str
-            The letter to be shifted.
-        forward : bool
-            Whether to shift forward (True) or backward (False).
-
-        Returns
-        -------
-        str
-            The shifted letter.
-        """
-        shifted_letter = ''
+        letter_index %= 26
+        shifted_letter = chr(letter_index + self.offset)
         return shifted_letter
 
     def encrypt(self, plaintext: str):
-        """
-        TO BE COMPLETED
-
-        Encrypts a plaintext string.
-        It should:
-            1. Convert lowercase input to uppercase
-            2. Leave whitespace and punctuation as is
-            3. Use self.__shift_letter to encrypt an individual letter
-
-        Parameters
-        ----------
-        plaintext : str
-            The plaintext string.
-
-        Returns
-        -------
-        str
-            The ciphertext string.
-        """
+        """TODO: Uppercase the plaintext and shift each letter forward; leave spaces/punctuation as is."""
         ciphertext = ''
+        plaintext = plaintext.upper()
+
+        for char in plaintext:
+            if char.isalpha():
+                ciphertext += self.__shift_letter(char, True)
+            else:
+                ciphertext += char
+
         return ciphertext
 
     def decrypt(self, ciphertext: str):
-        """
-        TO BE COMPLETED
-
-        Decrypts a ciphertext string
-        It should:
-            1. Convert lowercase input to uppercase
-            2. Leave whitespace and punctuation as is
-            3. Use self.__shift_letter to decrypt an individual letter
-
-        Parameters
-        ----------
-        ciphertext : str
-            The ciphertext string.
-
-        Returns
-        -------
-        str
-            The plaintext string.
-        """
+        """TODO: Uppercase the ciphertext and shift each letter backward; leave spaces/punctuation as is."""
         plaintext = ''
-        return plaintext
+        ciphertext = ciphertext.upper()
 
+        for char in ciphertext:
+            if char.isalpha():
+                plaintext += self.__shift_letter(char, False)
+            else:
+                plaintext += char
+        return plaintext
 
 def main():
     shift_cipher = ShiftCipher(3)

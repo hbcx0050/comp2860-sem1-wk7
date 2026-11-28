@@ -4,62 +4,38 @@ alphabet = list(string.ascii_uppercase)
 
 
 class SubstitutionCipher:
-    """
-    ShiftCipher class (TO BE COMPLETED).
-
-    Attributes:
-        permutation (list): The permutation of the alphabet used as the key. It is a list of uppercase
-            characters.
-        offset (int): The ASCII value of the letter 'A'. A static utility attribute to help you calculate
-            a letter's position in the alphabet from 0 (A) to 25 (Z).
-    """
+    """Simple substitution cipher: permutation[i] is the ciphertext letter for alphabet letter i."""
     offset = ord('A')
 
     def __init__(self, permutation: list):
         self.permutation = permutation
 
     def encrypt(self, plaintext: str):
-        """
-        TO BE COMPLETED
-
-        Encrypts a plaintext string.
-        It should:
-            1. Convert lowercase input to uppercase
-            2. Leave whitespace and punctuation as is
-
-        Parameters
-        ----------
-        plaintext : str
-            The plaintext string.
-
-        Returns
-        -------
-        str
-            The ciphertext string.
-        """
+        """TODO: Uppercase the plaintext and substitute each letter via the permutation; leave spaces/punctuation as is."""
         ciphertext = ''
+        plaintext = plaintext.upper()
+
+        for char in plaintext:
+            if char.isalpha():
+                alphabet_index = ord(char) - self.offset
+                ciphertext += self.permutation[alphabet_index]
+            else:
+                ciphertext += char
+
         return ciphertext
 
     def decrypt(self, ciphertext: str):
-        """
-        TO BE COMPLETED
-
-        Decrypts a ciphertext string
-        It should:
-            1. Convert lowercase input to uppercase
-            2. Leave whitespace and punctuation as is
-
-        Parameters
-        ----------
-        ciphertext : str
-            The ciphertext string.
-
-        Returns
-        -------
-        str
-            The plaintext string.
-        """
+        """TODO: Uppercase the ciphertext and reverse the substitution; leave spaces/punctuation as is."""
         plaintext = ''
+        ciphertext = ciphertext.upper()
+
+        for char in ciphertext:
+            if char.isalpha():
+                alphabet_index = self.permutation.index(char)
+                plaintext += chr(alphabet_index + self.offset)
+            else:
+                plaintext += char
+                
         return plaintext
 
 
